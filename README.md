@@ -1,4 +1,4 @@
-# -Hybrid-Cryptographic-Cloud-Storage-Security-
+# Hybrid Cryptographic Cloud Storage Security (SecureVault)
 A client-side hybrid cryptographic protocol for secure cloud storage with a zero-knowledge architecture, secure file sharing, and cryptographic key management.
 
 ⸻
