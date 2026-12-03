@@ -1,15 +1,11 @@
-# Hybrid Cryptographic Cloud Storage Security (SecureVault)
-A client-side hybrid cryptographic protocol for secure cloud storage with a zero-knowledge architecture, secure file sharing, and cryptographic key management.
+# SecureVault — Secure Cloud File Storage Protocol
+SecureVault is a browser-based academic prototype using the Web Crypto API for client-side encryption, key wrapping, and simulated cloud storage.
 
 ⸻
 
 ## Overview
 
-SecureVault is a browser-based secure cloud storage protocol that encrypts files locally before upload. The cloud provider stores only encrypted data and wrapped encryption keys, ensuring that plaintext files and private keys never leave the client.
-
-The protocol combines symmetric and asymmetric cryptography to support secure storage, multi-user file sharing, access revocation, and optional key rotation.
-
-⸻
+The demo models a client encrypting files and wrapping file keys for recipients. Cloud storage and user sessions are simulated in the browser.
 
 ## Cryptographic Design
 
@@ -62,41 +58,18 @@ Untrusted Cloud
 
 ## Security Features
 
-* Zero-knowledge storage architecture
 * Client-side encryption
 * AES-GCM authenticated encryption
 * Secure multi-user file sharing
 * Cryptographic access revocation
 * Optional key rotation
-* Replay attack protection using unique IVs
 * Role-based access control (RBAC)
 
 ⸻
 
-## Security Evaluation
+## Prototype Scope and Limitations
 
-| Scenario | Result |
-|----------|--------|
-| Unauthorized access | Blocked |
-| Ciphertext tampering | Detected |
-| Replay attack | Prevented |
-| Revoked user access | Blocked after key rotation |
-| Incorrect password | Authentication failed |
-
-⸻
-
-## Performance
-
-| Operation | Average Time |
-|-----------|--------------|
-| RSA-3072 Key Generation | ~2.3 ms |
-| AES-GCM Encryption (1 KB) | ~0.15 ms |
-| AES-GCM Decryption (1 KB) | ~0.12 ms |
-| Complete Protocol Execution | ~8.4 ms |
-
-
-⸻
-
+The key-rotation demo retains an in-memory plaintext copy. The password-derivation salt is based on the username. AES-GCM uses a fresh IV for encryption. A replay-prevention mechanism and reproducible performance benchmarks are outside the demonstrated scope.
 
 ## Research Paper
 
@@ -115,7 +88,9 @@ Umm Al-Qura University
 
 ⸻
 
-## My Contributions
+## My Contribution
+
+I owned the full security design of the protocol.
 
 * System architecture design
 * Threat modeling
